@@ -1,6 +1,10 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:job_portal/utils/theme/custom_themes/color_theme.dart';
+import '../../../../utils/constants/image_string.dart';
+import '../../../../utils/constants/urls.dart';
 import '../../../user_profile/presentation/views/User_messages_screen.dart';
 import '../../../feed/presentation/views/feed_view.dart';
 import 'job_details_view.dart';
@@ -9,7 +13,9 @@ import '../../../../widgets/widgets.dart';
 
 class FeedScreen2 extends StatefulWidget {
   final VoidCallback? onBack;
-  FeedScreen2({this.onBack});
+  final String? imageUrl;
+  FeedScreen2({this.onBack, this.imageUrl});
+
 
   @override
   State<FeedScreen2> createState() => _FeedScreen2State();
@@ -18,6 +24,7 @@ class FeedScreen2 extends StatefulWidget {
 class _FeedScreen2State extends State<FeedScreen2> {
   TextEditingController fSearchController = TextEditingController();
   TextEditingController sendController = TextEditingController();
+
 
   @override
   Widget build(BuildContext context) {
@@ -90,10 +97,21 @@ class _FeedScreen2State extends State<FeedScreen2> {
                             width: 56,
                             child: ClipRRect(
                                 borderRadius: BorderRadius.circular(28),
-                                child: Image.network(
-                                  "https://img.freepik.com/free-photo/portrait-white-man-isolated_53876-40306.jpg",
+                                child:
+                                Image.network(
+                                  Urls.getFullImageUrl(widget.imageUrl),
                                   fit: BoxFit.cover,
-                                ))),
+                                  errorBuilder: (context, error, stackTrace) {
+                                    developer.log("❌ Error loading profile pic: ${Urls.getFullImageUrl(widget.imageUrl)}", error: error);
+                                    return SvgPicture.asset(
+                                      ImageString.profileIcon,
+                                      width: 40,
+                                      height: 40,
+                                    );
+                                  },
+                                )
+
+                            )),
                         Spacer(),
                         SizedBox(
                             width: 270,
@@ -104,15 +122,6 @@ class _FeedScreen2State extends State<FeedScreen2> {
                               suffixIcon: Icons.send,
                               onSuffixTap: () {},
                             ))
-
-                        /* Container(
-                      height: 46,
-                      width: 290,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Color(0xffEDF1F3), width: 2)
-                      ),
-                    )*/
                       ],
                     ),
                   ),
@@ -172,10 +181,27 @@ class _FeedScreen2State extends State<FeedScreen2> {
                                   width: 36,
                                   child: ClipRRect(
                                       borderRadius: BorderRadius.circular(18),
-                                      child: Image.network(
-                                        "https://img.freepik.com/free-photo/portrait-white-man-isolated_53876-40306.jpg",
+                                      child:
+                                      Image.network(
+
+                                        Urls.getFullImageUrl(widget.imageUrl),
                                         fit: BoxFit.cover,
-                                      ))),
+                                        errorBuilder: (context, error, stackTrace) {
+                                          developer.log("❌ Error loading profile pic: ${Urls.getFullImageUrl(widget.imageUrl)}", error: error);
+                                          return SvgPicture.asset(
+                                            ImageString.profileIcon,
+                                            width: 40,
+                                            height: 40,
+                                          );
+                                        },
+                                      )
+
+                                    // Image.network(
+                                      //   "https://img.freepik.com/free-photo/portrait-white-man-isolated_53876-40306.jpg",
+                                      //   fit: BoxFit.cover,
+                                      // )
+                                  )
+                              ),
                               SizedBox(
                                 width: 12,
                               ),

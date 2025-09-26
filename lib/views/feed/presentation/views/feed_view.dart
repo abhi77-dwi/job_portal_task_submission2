@@ -627,8 +627,9 @@ class _FeedCardState extends State<FeedCard> {
                 ),
                 child: ClipOval(
                   child: (widget.imageUrl != null && widget.imageUrl!.isNotEmpty && widget.imageUrl != ImageString.dummyImageUrl)
-                      ? Image.asset(
-                    widget.imageUrl!, // Treat as local asset path
+                      ?
+                  Image.network(
+                    "${Urls.baseUrl}${widget.imageUrl}", // prepend full server URL
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       developer.log("❌ Error loading profile pic: ${widget.imageUrl}", error: error);
@@ -639,6 +640,18 @@ class _FeedCardState extends State<FeedCard> {
                       );
                     },
                   )
+                  // Image.asset(
+                  //   widget.imageUrl!, // Treat as local asset path
+                  //   fit: BoxFit.cover,
+                  //   errorBuilder: (context, error, stackTrace) {
+                  //     developer.log("❌ Error loading profile pic: ${widget.imageUrl}", error: error);
+                  //     return SvgPicture.asset(
+                  //       ImageString.profileIcon,
+                  //       width: 40,
+                  //       height: 40,
+                  //     );
+                  //   },
+                  // )
                       : SvgPicture.asset(
                     ImageString.profileIcon,
                     width: 40,

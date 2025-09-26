@@ -90,11 +90,11 @@ class PreferencesManager {
     await _prefs.remove(key);
   }
   // In your PreferencesManager class, add these if they don't exist:
-  String? getProfilePic() {
-    return _prefs.getString('profile_pic');
-  }
-
-  String? getUserName() {
-    return _prefs.getString('user_name') ?? 'User Name';
-  }
+  // String? getProfilePic() {
+  //   return _prefs.getString('profile_pic');
+  // }
+  //
+  // String? getUserName() {
+  //   return _prefs.getString('user_name') ?? 'User Name';
+  // }
 }
